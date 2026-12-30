@@ -6,18 +6,22 @@
 <p>Der Flimmer-Medienserver verbindet einen Windows-PC mit einem Samsung-TV. Du kannst Videos vom PC abspielen und geeignete Live-Sender auf dem PC aufnehmen.</p>
 <a class="d" href="./Flimmer-Windows.zip" download>Für Windows herunterladen ↓</a><br><small>Version 1.0 · ZIP mit Programm und Anleitung · .NET Framework 4.8</small>
 <p>Die EXE ist nicht digital signiert. Windows kann eine Herausgeberwarnung anzeigen. Prüfe die Herkunft, bevor du sie öffnest. Nutze den Server nur in einem vertrauten Heimnetz. Die Übertragung per HTTP ist unverschlüsselt.</p>
-<details><summary>Download prüfen</summary><p>In PowerShell im Downloadordner <code>Get-FileHash .\Flimmer-Windows.zip</code> ausführen. Der SHA-256-Wert muss mit diesem Wert übereinstimmen.</p><code>F93469E183672CDD64CBF57A9A891103275DF58CD683F6381B7D016E9DC33F5C</code></details>
+<details><summary>Download prüfen</summary><p>In PowerShell im Downloadordner <code>Get-FileHash .\Flimmer-Windows.zip</code> ausführen. Der SHA-256-Wert muss mit diesem Wert übereinstimmen.</p><code>5A946D8BA7ED9ED578C84A8EC07B8F7AF157BCCB41632D105F21DE08A32CC6D4</code></details>
 <h2>Vor dem Start</h2><article>Du brauchst auf dem Fernseher bereits eine kompatible Flimmer-Version mit dem Menü <strong>Netzwerk</strong>. Die ZIP enthält nur das PC-Programm. Die Samsung-Testversion ab 0.1.23 erfordert für die Entwicklerinstallation den Entwicklermodus. Eine öffentlich verfügbare Store-Version wird hier nicht angeboten.</article>
 <h2>So verbindest du den PC</h2>
-<ol><li>Am TV <strong>Flimmer → Netzwerk</strong> öffnen. Die angezeigte TV-Adresse bereithalten. TV und PC mit demselben Heimnetz verbinden.</li>
-<li>Am PC die ZIP herunterladen, im Explorer mit der rechten Maustaste anklicken und <strong>Alle extrahieren</strong> auswählen. Im entpackten Ordner <strong>FlimmerServer.exe</strong> starten.</li>
-<li>Die PC-Adresse des Heimnetzes wählen. Unter <strong>Zugelassener Fernseher</strong> die TV-Adresse eintragen. Bei einem VPN die Adresse des Heimnetzes verwenden.</li>
-<li>Unter <strong>Videothek</strong> den Ordner mit deinen Filmen wählen. Unter <strong>Aufnahmen</strong> einen beschreibbaren Ordner wählen. Beide Ordner einschließlich ihrer Video-Unterordner sind auf diesem TV sichtbar. Für ein NAS zuerst den Pfad im Explorer testen, etwa <code>\\NAS\Medien\Aufnahmen</code>.</li>
-<li><strong>Server starten</strong> drücken. Am TV die PC-Adresse und den aktuellen sechsstelligen Code eingeben. Für 36 steht im dreistelligen Feld 036. Mit den Pfeilen die Ziffer wählen und ändern. Mit OK weitergehen und <strong>Verbinden</strong> bestätigen.</li>
-<li><strong>Netzwerkvideos öffnen</strong> wählen. OK startet und pausiert, links und rechts springen zehn Sekunden. Für eine Aufnahme im Live-Vollbild links drücken und <strong>Netzwerkaufnahme</strong> wählen. TV und PC müssen wach bleiben. Nur Inhalte aufnehmen, für die du die Erlaubnis hast.</li></ol>
-<h2>Wenn etwas nicht klappt</h2>
+<p>Ab Flimmer 0.1.25 führt der Fernseher durch acht Schritte. Bestätige jede erledigte Aufgabe mit OK. Mit Zurück kommst du zum vorigen Schritt.</p>
+<ol><li>Am TV <strong>Gruppen → Netzwerk</strong> öffnen. Am PC die ZIP über den Download oben herunterladen.</li>
+<li>Im Explorer die ZIP rechts anklicken, <strong>Alle extrahieren</strong> wählen und im entpackten Ordner <strong>FlimmerServer.exe</strong> starten.</li>
+<li>Bei <strong>Videothek</strong> den Ordner mit deinen Filmen auswählen.</li>
+<li>Bei <strong>Aufnahmen</strong> einen anderen, beschreibbaren Ordner auswählen. Beide Ordner einschließlich ihrer Video-Unterordner sind auf diesem TV sichtbar. Einen NAS-Pfad zuerst im Explorer prüfen.</li>
+<li>Am PC bei <strong>Zugelassener Fernseher</strong> die TV-Adresse vom Bildschirm eingeben. Als PC-Adresse die des Heimnetzes wählen.</li>
+<li><strong>Server starten</strong> drücken. Am PC erscheint der sechsstellige TV-Code. PC und Programm aktiv lassen.</li>
+<li>Am TV die PC-Adresse prüfen. Für 36 steht im dreistelligen Feld 036. Mit den Pfeilen die Ziffer wählen und ändern. Mit OK weitergehen.</li>
+<li>Den TV-Code eingeben und <strong>Verbinden</strong> bestätigen.</li></ol>
+<article><strong>Bereits gekoppelt?</strong> Unter Gruppen → Netzwerk öffnest du direkt <strong>Aufnahmen</strong> oder <strong>Videodateien</strong>. Die Einstellungen findest du unter Meine Quellen → Netzwerk · Windows-PC. Für eine Aufnahme im Live-Vollbild links drücken und „Netzwerkaufnahme“ wählen. TV und PC müssen wach bleiben. Nur Inhalte aufnehmen, für die du die Erlaubnis hast.</article><h2>Wenn etwas nicht klappt</h2>
 <details><summary>Kein Entwicklermodus oder kein Menü „Netzwerk“</summary><p>Der Medienserver benötigt keinen Entwicklerzugriff auf den TV. Für die private Samsung-Testinstallation über Tizen Studio ist der Entwicklermodus nötig. Eine freigegebene Store-App könnte über die normale App-Suche installiert werden. Ohne kompatible TV-App funktioniert die PC-Datei allein nicht. Die bisherige Fire-TV-Version unterstützt diesen Medienserver noch nicht.</p></details>
 <details><summary>Der PC ist nicht erreichbar</summary><p>Serverfenster geöffnet lassen. PC und TV dürfen nicht durch ein Gastnetz getrennt sein. Beide Adressen und die Firewall prüfen. Nur die TV-IP am PC für TCP 18765 zulassen, keine Portfreigabe am Router einrichten. Bei neuer IP, geänderten Ordnern oder falschem Code am TV neu verbinden.</p></details>
 <details><summary>Liste leer oder Video ohne Bild oder Ton</summary><p>Ordner und Leserechte am PC prüfen. Die Liste neu öffnen. Der Server wandelt Videos nicht um. Der Samsung muss das Video- und Tonformat unterstützen.</p></details>
 <details><summary>Die Aufnahme startet nicht</summary><p>Im Zielordner eine Testdatei anlegen und freien Speicher prüfen. Die Aufnahme benötigt unverschlüsseltes HLS mit Bild und Ton in gemeinsamen MPEG-TS-Segmenten. Beim Umschalten fragt Flimmer nach. Der Server unterstützt einen Fernseher zur Zeit.</p></details>
 </main></body></html>
+
